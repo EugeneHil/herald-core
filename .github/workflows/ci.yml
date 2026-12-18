@@ -1,6 +1,6 @@
 name: ci
 
-# Spec sections 5 and 8 (linko-apple/docs/superpowers/specs/2026-10-25-linko-design.md):
+# Spec sections 5 and 8 (herald-apple/docs/superpowers/specs/2026-10-25-herald-design.md):
 # macOS and Windows runners are budgeted, so the whole workflow runs only on
 # pull requests targeting develop/main, never on every push; pushes to develop
 # only happen through green PRs, so a post-merge rerun would double the bill.
@@ -165,11 +165,11 @@ jobs:
           done < <(find build/coverage/tests -type f -perm -111 ! -name '*.*' | sort)
           "$llvmbin/llvm-cov" report "${cov_args[@]}" \
             -instr-profile=build/coverage/coverage.profdata "$PWD/src" 2>/dev/null
-          # Spec section 7: linko_core line coverage gate at 90 percent.
+          # Spec section 7: herald_core line coverage gate at 90 percent.
           percent="$("$llvmbin/llvm-cov" export -summary-only "${cov_args[@]}" \
             -instr-profile=build/coverage/coverage.profdata "$PWD/src" 2>/dev/null |
             python3 -c 'import json,sys; print(json.load(sys.stdin)["data"][0]["totals"]["lines"]["percent"])')"
-          echo "linko_core line coverage: ${percent}% (gate: 90%)"
+          echo "herald_core line coverage: ${percent}% (gate: 90%)"
           awk -v p="$percent" 'BEGIN {
             if (p + 0 < 90) {
               printf "line coverage %.2f%% is below the 90%% gate (spec section 7)\n", p > "/dev/stderr"

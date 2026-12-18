@@ -15,7 +15,7 @@
 
 #include <nlohmann/json.hpp>
 
-namespace linko {
+namespace herald {
 
 // Protocol limits and version (design spec 4.2).
 inline constexpr int kCurrentVersion = 1;
@@ -63,4 +63,4 @@ auto parseEnvelope(std::string_view json) -> ParseResult;
 // never throws for them.
 auto serialize(const Envelope &envelope) -> std::string;
 
-} // namespace linko
+} // namespace herald

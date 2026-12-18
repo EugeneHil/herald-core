@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local CI for linko-core: configure + build + ctest on the host preset,
+# Local CI for herald-core: configure + build + ctest on the host preset,
 # clang-format and clang-tidy checks, and on macOS an llvm-cov coverage
 # report. Usage: scripts/ci-local.sh [preset]
 # (default preset: macos on macOS, linux elsewhere)
@@ -54,7 +54,7 @@ fi
 echo "== clang-tidy check"
 # tidy runs on .cpp translation units only: every header in include/ and
 # tests/ is pulled in by some TU, and .clang-tidy's HeaderFilterRegex makes
-# findings inside include/linko/.* surface through the including TU. Parsing
+# findings inside include/herald/.* surface through the including TU. Parsing
 # headers standalone would both duplicate work and drown the output in
 # suppressed warnings from non-user code.
 tidy_sources=()

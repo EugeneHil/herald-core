@@ -1,11 +1,11 @@
 // Implementation of the message sync helpers (design spec 4.2); the contract
-// and invariants live in include/linko/sync.hpp.
-#include "linko/sync.hpp"
+// and invariants live in include/herald/sync.hpp.
+#include "herald/sync.hpp"
 
 #include <algorithm>
 #include <limits>
 
-namespace linko {
+namespace herald {
 
 auto ConversationHistory::add(MessageRecord record) -> bool {
     if (record.seq <= 0) {
@@ -89,4 +89,4 @@ auto ConversationHistory::receiptFor(const std::string &messageId) const
     return state;
 }
 
-} // namespace linko
+} // namespace herald

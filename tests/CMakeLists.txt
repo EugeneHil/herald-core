@@ -1,19 +1,19 @@
-# GoogleTest suites for linko_core.
+# GoogleTest suites for herald_core.
 include(GoogleTest)
 
-# linko_add_test(<name> <sources...>)
+# herald_add_test(<name> <sources...>)
 #
 # Creates a GoogleTest executable <name> from <sources>, links it against
-# linko_core and gtest_main, and registers every TEST it contains with CTest.
-function(linko_add_test name)
+# herald_core and gtest_main, and registers every TEST it contains with CTest.
+function(herald_add_test name)
   add_executable(${name} ${ARGN})
-  target_link_libraries(${name} PRIVATE linko_core gtest_main)
+  target_link_libraries(${name} PRIVATE herald_core gtest_main)
   gtest_discover_tests(${name})
 endfunction()
 
-linko_add_test(smoke test_smoke.cpp)
-linko_add_test(envelope test_envelope.cpp)
-linko_add_test(messages test_messages.cpp)
-linko_add_test(sync test_sync.cpp)
-linko_add_test(call_state test_call_state_machine.cpp)
-linko_add_test(file_transfer test_file_transfer.cpp)
+herald_add_test(smoke test_smoke.cpp)
+herald_add_test(envelope test_envelope.cpp)
+herald_add_test(messages test_messages.cpp)
+herald_add_test(sync test_sync.cpp)
+herald_add_test(call_state test_call_state_machine.cpp)
+herald_add_test(file_transfer test_file_transfer.cpp)

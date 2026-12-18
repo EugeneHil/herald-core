@@ -1,16 +1,16 @@
 // Call state machine transition table (design spec 4.2); see
-// include/linko/call_state_machine.hpp for the contract. One handler per
+// include/herald/call_state_machine.hpp for the contract. One handler per
 // state, a switch over the event inside: anything a state does not list is
 // ignored, and an event that names a different call is ignored everywhere
 // except glare resolution in OutgoingRinging.
-#include "linko/call_state_machine.hpp"
+#include "herald/call_state_machine.hpp"
 
 #include <utility>
 #include <vector>
 
-#include "linko/messages.hpp"
+#include "herald/messages.hpp"
 
-namespace linko {
+namespace herald {
 namespace {
 
 // --- effect factories ---
@@ -396,4 +396,4 @@ auto applyEvent(const CallState &state, const CallEvent &event) -> Transition {
     return ignored(state);
 }
 
-} // namespace linko
+} // namespace herald

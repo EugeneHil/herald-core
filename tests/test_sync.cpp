@@ -12,15 +12,15 @@
 #include <string>
 #include <vector>
 
-#include "linko/messages.hpp"
-#include "linko/sync.hpp"
+#include "herald/messages.hpp"
+#include "herald/sync.hpp"
 
 namespace {
 
-using linko::AddError;
-using linko::ConversationHistory;
-using linko::MessageRecord;
-using linko::ReceiptState;
+using herald::AddError;
+using herald::ConversationHistory;
+using herald::MessageRecord;
+using herald::ReceiptState;
 
 // Sample timestamp for every record, and the seq of the top message in the
 // five-message histories below.

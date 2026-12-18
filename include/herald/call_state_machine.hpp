@@ -11,7 +11,7 @@
 #include <tuple>
 #include <vector>
 
-namespace linko {
+namespace herald {
 
 // Timeout budget per phase, in milliseconds (design spec 4.2): a call may
 // ring for 45 s, ICE has 20 s to connect after accept, and a dropped call
@@ -103,7 +103,7 @@ struct CallEvent {
 };
 
 // One output for the host to execute; the effects of a Transition run in
-// order. SendMessage carries the message-type constant (a linko::kType*
+// order. SendMessage carries the message-type constant (a herald::kType*
 // value from messages.hpp) in `messageType`; StartTimer and CancelTimer
 // carry which timer they address in `timeoutMs` (one of the k*TimeoutMs
 // constants above); ReportEnded carries its EndReason in `reason`.
@@ -146,4 +146,4 @@ struct Transition {
 [[nodiscard]] auto applyEvent(const CallState &state, const CallEvent &event)
     -> Transition;
 
-} // namespace linko
+} // namespace herald

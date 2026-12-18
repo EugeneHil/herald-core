@@ -17,7 +17,7 @@
 #include <tuple>
 #include <vector>
 
-namespace linko {
+namespace herald {
 
 // Default payload bytes per chunk (design spec 4.2: 16 KiB).
 inline constexpr std::uint32_t kDefaultChunkSize = 16 * 1024;
@@ -146,4 +146,4 @@ class AckTracker {
     std::set<std::uint32_t> ahead_; // acked indices above the resume point
 };
 
-} // namespace linko
+} // namespace herald

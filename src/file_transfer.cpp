@@ -1,12 +1,12 @@
 // File chunking and reassembly (design spec 4.2); see
-// include/linko/file_transfer.hpp for the contract. Pure functions and value
+// include/herald/file_transfer.hpp for the contract. Pure functions and value
 // types only: framing never allocates beyond its output, reassembly never
 // trusts the manifest's SHA-256 without recomputing it.
-#include "linko/file_transfer.hpp"
+#include "herald/file_transfer.hpp"
 
-#include "linko/sha256.hpp"
+#include "herald/sha256.hpp"
 
-namespace linko {
+namespace herald {
 namespace {
 
 constexpr unsigned kBitsPerByte = 8;
@@ -179,4 +179,4 @@ void AckTracker::ack(std::uint32_t index) {
 
 auto AckTracker::nextToSend() const -> std::uint32_t { return nextToSend_; }
 
-} // namespace linko
+} // namespace herald

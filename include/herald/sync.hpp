@@ -13,9 +13,9 @@
 #include <unordered_set>
 #include <vector>
 
-#include "linko/messages.hpp"
+#include "herald/messages.hpp"
 
-namespace linko {
+namespace herald {
 
 // Receipt snapshot for one message, derived from the conversation's
 // delivered/read watermarks.
@@ -79,4 +79,4 @@ class ConversationHistory {
     std::int64_t readUpto_ = 0;
 };
 
-} // namespace linko
+} // namespace herald

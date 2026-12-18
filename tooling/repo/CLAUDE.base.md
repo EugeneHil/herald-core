@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Linko: a private 1:1 messenger for iPhone and Mac with audio/video calls and file transfer. Design: `linko-apple/docs/superpowers/specs/2026-10-25-linko-design.md`.
+Herald: a private 1:1 messenger for iPhone and Mac with audio/video calls and file transfer. Design: `herald-apple/docs/superpowers/specs/2026-10-25-herald-design.md`.
 
 ## Rules (non-negotiable)
 

@@ -8,7 +8,7 @@
   "configurePresets": [
     {
       "name": "macos",
-      "displayName": "linko-core macOS (Ninja)",
+      "displayName": "herald-core macOS (Ninja)",
       "description": "Primary development preset on macOS.",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/macos",
@@ -19,7 +19,7 @@
     },
     {
       "name": "windows",
-      "displayName": "linko-core Windows (auto-detected Visual Studio, x64)",
+      "displayName": "herald-core Windows (auto-detected Visual Studio, x64)",
       "description": "Preset for Windows builds; exercised by CI. No generator is pinned: CMake uses the most recent Visual Studio installed on the host (VS 2026 on current GitHub runners).",
       "architecture": {
         "value": "x64",
@@ -32,7 +32,7 @@
     },
     {
       "name": "linux",
-      "displayName": "linko-core Linux (Ninja, dev only)",
+      "displayName": "herald-core Linux (Ninja, dev only)",
       "description": "Development-only preset for Linux hosts.",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/linux",
@@ -43,7 +43,7 @@
     },
     {
       "name": "coverage",
-      "displayName": "linko-core coverage (macOS, llvm-cov)",
+      "displayName": "herald-core coverage (macOS, llvm-cov)",
       "description": "macOS coverage build with Clang profiling instrumentation.",
       "generator": "Ninja",
       "binaryDir": "${sourceDir}/build/coverage",

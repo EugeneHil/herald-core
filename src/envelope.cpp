@@ -1,13 +1,13 @@
-#include "linko/envelope.hpp"
+#include "herald/envelope.hpp"
 
-#include "linko/messages.hpp"
+#include "herald/messages.hpp"
 
 #include <algorithm>
 #include <array>
 #include <cstdint>
 #include <utility>
 
-namespace linko {
+namespace herald {
 namespace {
 
 // Strict UTF-8 validation (RFC 3629): rejects malformed sequences, overlong
@@ -229,4 +229,4 @@ auto serialize(const Envelope &envelope) -> std::string {
     return root.dump();
 }
 
-} // namespace linko
+} // namespace herald
