@@ -1,6 +1,6 @@
-# Third-party dependencies of linko-core, pinned to exact release tarballs
+# Third-party dependencies of herald-core, pinned to exact release tarballs
 # (URL + SHA256). Upgrades go through a PR plus a note in ADR-0002
-# (linko-apple/docs/adr/0002-core-dependencies.md).
+# (herald-apple/docs/adr/0002-core-dependencies.md).
 #
 # Release tarballs with URL_HASH instead of GIT_REPOSITORY/GIT_TAG: no git
 # invocation at configure time and the strongest pinning - CMake refuses the

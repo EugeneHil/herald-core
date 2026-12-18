@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Linko: a private 1:1 messenger for iPhone and Mac with audio/video calls and file transfer. Design: `linko-apple/docs/superpowers/specs/2026-10-25-linko-design.md`.
+Herald: a private 1:1 messenger for iPhone and Mac with audio/video calls and file transfer. Design: `herald-apple/docs/superpowers/specs/2026-10-25-herald-design.md`.
 
 ## Rules (non-negotiable)
 
@@ -18,13 +18,13 @@ Linko: a private 1:1 messenger for iPhone and Mac with audio/video calls and fil
 
 `tooling/claude/guard.py` runs before every Read/Edit/Write/Bash call and enforces the secret and branch rules above. Do not disable it. Tests: `python3 -I -B -m unittest discover -s tooling/claude`.
 
-## linko-core stack
+## herald-core stack
 
 - Pure C++17 (no platform code), CMake ≥ 3.28 with presets. Warnings are errors: GCC/Clang `-Wall -Wextra -Wpedantic -Werror`, MSVC `/W4 /WX`.
-- Dependencies come via CMake `FetchContent` pinned to release tarballs (`URL` + `URL_HASH SHA256=...`) in `cmake/Dependencies.cmake`: GoogleTest `v1.18.0`, nlohmann/json `v3.12.0`. Decision, tags and hashes: ADR-0002 (`linko-apple/docs/adr/0002-core-dependencies.md`); upgrades go through a PR + ADR note.
+- Dependencies come via CMake `FetchContent` pinned to release tarballs (`URL` + `URL_HASH SHA256=...`) in `cmake/Dependencies.cmake`: GoogleTest `v1.18.0`, nlohmann/json `v3.12.0`. Decision, tags and hashes: ADR-0002 (`herald-apple/docs/adr/0002-core-dependencies.md`); upgrades go through a PR + ADR note.
 - Build and test (presets: `macos`, `windows`, `linux` dev-only, `coverage` macOS + llvm-cov):
   `cmake --preset macos && cmake --build --preset macos && ctest --preset macos`
 - Coverage (macOS): `scripts/ci-local.sh` builds the `coverage` preset with the Clang from the same LLVM as `llvm-profdata`/`llvm-cov` (Homebrew LLVM), runs the tests under `LLVM_PROFILE_FILE`, merges with `llvm-profdata merge -sparse` and reports with `llvm-cov report`. When running the steps by hand, keep the compiler and the llvm-cov tools from the same LLVM installation, or the profile merge fails.
 - One command for everything: `scripts/ci-local.sh` — configure + build + ctest on the host preset, `clang-format`/`clang-tidy` checks, coverage report on macOS.
 - C++ style: `.clang-format` (LLVM base, 4-space indent; check with `clang-format --dry-run --Werror <files>`); lint: `.clang-tidy` (`bugprone-*`, `modernize-*`, `readability-*`, `performance-*`, findings are errors).
-- Layout: public headers in `include/linko/`, sources in `src/`, GoogleTest suites in `tests/` registered with `linko_add_test(<name> <sources…>)`.
+- Layout: public headers in `include/herald/`, sources in `src/`, GoogleTest suites in `tests/` registered with `herald_add_test(<name> <sources…>)`.

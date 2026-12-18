@@ -18,10 +18,10 @@
 
 #include <nlohmann/json.hpp>
 
-#include "linko/envelope.hpp"
-#include "linko/file_transfer.hpp"
+#include "herald/envelope.hpp"
+#include "herald/file_transfer.hpp"
 
-namespace linko {
+namespace herald {
 
 // Every protocol v1 message type name, one constant per type (design spec
 // 4.2). Callers that build or inspect envelopes consume these; kKnownTypes
@@ -363,4 +363,4 @@ struct FileCancel {
     }
 };
 
-} // namespace linko
+} // namespace herald

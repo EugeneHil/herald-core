@@ -1,13 +1,13 @@
 // Typed message bodies for protocol v1 (design spec 4.2); see
-// include/linko/messages.hpp for the contract. Every fromBody is a pure
+// include/herald/messages.hpp for the contract. Every fromBody is a pure
 // mapping function that collects all validation errors, never throwing.
-#include "linko/messages.hpp"
+#include "herald/messages.hpp"
 
 #include <initializer_list>
 #include <limits>
 #include <utility>
 
-namespace linko {
+namespace herald {
 namespace {
 
 // Full JSON path of `key` inside the object at `path` ("body" + "sdp" ->
@@ -668,4 +668,4 @@ auto FileCancel::fromBody(const nlohmann::json &body,
     return FileCancel{*callId, *fileId, *reason};
 }
 
-} // namespace linko
+} // namespace herald

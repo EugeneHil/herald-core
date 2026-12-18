@@ -1,6 +1,6 @@
 # Design tokens
 
-Single source of truth for the Linko design system (spec §4.8): `tokens.json`.
+Single source of truth for the Herald design system (spec §4.8): `tokens.json`.
 `generate.py` renders the committed Swift artifact `Tokens.swift` that the apps
 consume (`enum Tokens` with `Colors.Light` / `Colors.Dark`, `Spacing`, `Radii`,
 `ControlSizes`, `Typography`). Never edit `Tokens.swift` by hand — change

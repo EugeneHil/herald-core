@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Publish a local Linko repo to GitHub as a PRIVATE repository and apply the
+# Publish a local Herald repo to GitHub as a PRIVATE repository and apply the
 # shared settings. Idempotent: safe to re-run. Run from the repo root after the
 # bootstrap commit exists on `develop` and a local `main` branch points at it.
 #
@@ -8,7 +8,7 @@
 # protection it could not apply: the summary states what was and was not set.
 # Optional trailing arguments are extra required status checks appended to the
 # default `gitleaks` check in every ruleset.
-# Usage: <linko-core>/tooling/github/bootstrap-repo.sh <name> "<description>" [check ...]
+# Usage: <herald-core>/tooling/github/bootstrap-repo.sh <name> "<description>" [check ...]
 set -euo pipefail
 
 if [ $# -lt 2 ]; then

@@ -10,7 +10,7 @@
 #include <string>
 #include <vector>
 
-namespace linko {
+namespace herald {
 
 // A SHA-256 digest is 32 raw bytes.
 inline constexpr std::size_t kSha256DigestBytes = 32;
@@ -30,4 +30,4 @@ using Sha256Digest = std::array<std::uint8_t, kSha256DigestBytes>;
 [[nodiscard]] auto sha256Hex(const std::vector<std::uint8_t> &data)
     -> std::string;
 
-} // namespace linko
+} // namespace herald

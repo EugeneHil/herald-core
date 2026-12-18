@@ -1,6 +1,6 @@
 # Shared repository tooling
 
-Authored here, copied into `linko-apple` and `linko-server` by `sync-shared.sh`.
+Authored here, copied into `herald-apple` and `herald-server` by `sync-shared.sh`.
 
 | Path | Purpose |
 | --- | --- |
@@ -24,7 +24,7 @@ Checked on 2026-10-25 with a fake AWS-style key (`AKIA` + 16 letters) in `leak.t
 
 | Layer | Result |
 | --- | --- |
-| Claude Code guard hook | reading `leak.pem` blocked: `Blocked by linko guard: access to secret file …`, exit 2 |
+| Claude Code guard hook | reading `leak.pem` blocked: `Blocked by herald guard: access to secret file …`, exit 2 |
 | pre-commit gitleaks | commit aborted: `Detect hardcoded secrets … Failed`, rule `aws-access-token` |
 | commit-msg (Conventional Commits) | `wip stuff` rejected |
 | CI gitleaks (hooks bypassed, pushed, PR opened) | `gitleaks` check failed with `aws-access-token`; PR closed, branch deleted |
@@ -34,7 +34,7 @@ Not available: GitHub secret scanning and push protection, and server-side branc
 ## Usage
 
 ```sh
-tooling/sync-shared.sh ../linko-apple
+tooling/sync-shared.sh ../herald-apple
 pre-commit install            # installs the pre-commit and commit-msg hooks
-tooling/github/bootstrap-repo.sh linko-core "Linko core: protocol, call state machine, design tokens"
+tooling/github/bootstrap-repo.sh herald-core "Herald core: protocol, call state machine, design tokens"
 ```

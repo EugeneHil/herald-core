@@ -1,4 +1,4 @@
-"""Tests for the Linko design-token generator.
+"""Tests for the Herald design-token generator.
 
 Contract (LNK-12): tokens.json sections, tray control sizes and generator
 behavior. Stdlib only; run with:

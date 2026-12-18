@@ -1,15 +1,15 @@
-// SHA-256 (FIPS 180-4); see include/linko/sha256.hpp for the contract.
+// SHA-256 (FIPS 180-4); see include/herald/sha256.hpp for the contract.
 // Self-contained vendored implementation following the reference structure of
 // Brad Conte's public-domain sha256.c, rewritten for this codebase's style.
 // The known-answer tests in tests/test_file_transfer.cpp pin the digests of
 // the empty string and "abc" from FIPS 180-4.
-#include "linko/sha256.hpp"
+#include "herald/sha256.hpp"
 
 #include <algorithm>
 #include <cstddef>
 #include <string_view>
 
-namespace linko {
+namespace herald {
 namespace {
 
 // Sizes: 64-byte compression blocks, 32-bit words, big-endian on the wire.
@@ -213,4 +213,4 @@ auto sha256Hex(const std::vector<std::uint8_t> &data) -> std::string {
     return toHex(sha256(data));
 }
 
-} // namespace linko
+} // namespace herald
