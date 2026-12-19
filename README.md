@@ -1,6 +1,19 @@
-# herald-core
+<p align="center">
+  <img src="docs/design/herald-icon.png" width="120" alt="Herald icon"/>
+</p>
 
-Cross-platform C++17 core of **Herald**, a private 1:1 messenger with audio/video calls and file transfer: the signaling and chat protocol, the call state machine, file chunking and message-sync rules, shared by the server and the iOS/macOS apps. Also hosts the design tokens and the shared repository tooling (`tooling/`).
+<h1 align="center">herald-core</h1>
+
+<p align="center">Shared protocol engine of <strong>Herald</strong> — private communication in the Guardian ecosystem</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/core-C%2B%2B%2017-00599C?logo=cplusplus&logoColor=white" alt="C++17 core"/>
+  <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-black" alt="macOS and Windows"/>
+</p>
+
+---
+
+Cross-platform C++17 core of **Herald**, the private communication application in the [Guardian](https://github.com/EugeneHil/guardian-macos) ecosystem. It defines the signaling and chat protocol, the call state machine, file chunking and message-sync rules for 1:1 messaging, audio/video calls and file transfer, shared by the server and the iOS/macOS apps. Also hosts the design tokens and the shared repository tooling (`tooling/`).
 
 Everything here is pure value types and pure functions — no I/O, no clocks, no sockets. Parsing and validation never throw; the one exception source is `serialize`, which throws only on a hand-built envelope with invalid UTF-8 (see `include/herald/envelope.hpp`). The hosts (apps and server) move bytes and feed events back in.
 
