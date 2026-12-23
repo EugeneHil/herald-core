@@ -38,6 +38,16 @@ auto readUInt32BE(const std::vector<std::uint8_t> &bytes, std::size_t offset)
     return word;
 }
 
+auto isValidManifest(const FileManifest &manifest) -> bool {
+    if (manifest.chunkSize == 0) {
+        return false;
+    }
+    const auto expectedCount =
+        (manifest.size / manifest.chunkSize) +
+        ((manifest.size % manifest.chunkSize != 0) ? 1U : 0U);
+    return expectedCount == manifest.chunkCount;
+}
+
 } // namespace
 
 auto makeManifest(const std::string &name, std::uint64_t size,
@@ -114,7 +124,7 @@ auto Reassembler::expectedChunkSize(std::uint32_t index) const
 auto Reassembler::addChunk(std::uint32_t index,
                            const std::vector<std::uint8_t> &payload)
     -> AddResult {
-    if (index >= manifest_.chunkCount) {
+    if (!isValidManifest(manifest_) || index >= manifest_.chunkCount) {
         return AddResult::Unexpected;
     }
     if (chunks_.find(index) != chunks_.end()) {
@@ -136,7 +146,8 @@ auto Reassembler::takeIfCompleteAndValid() const
     -> std::optional<std::vector<std::uint8_t>> {
     // addChunk stores only indices inside the manifest, so a map that holds
     // chunkCount entries covers exactly 0..chunkCount-1.
-    if (chunks_.size() != static_cast<std::size_t>(manifest_.chunkCount)) {
+    if (!isValidManifest(manifest_) ||
+        chunks_.size() != static_cast<std::size_t>(manifest_.chunkCount)) {
         return std::nullopt;
     }
     std::vector<std::uint8_t> file;

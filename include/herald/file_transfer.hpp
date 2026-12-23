@@ -99,8 +99,9 @@ class Reassembler {
 
     // Stores chunk `index`. Duplicate: the index is already stored (the
     // stored bytes stand; nothing changes). Unexpected: the index is at or
-    // beyond the manifest's chunkCount, or the payload size does not match
-    // the manifest's expectation for that index.
+    // beyond the manifest's chunkCount, the payload size does not match
+    // the manifest's expectation for that index, or the manifest's size,
+    // chunk size and chunk count are inconsistent.
     auto addChunk(std::uint32_t index, const std::vector<std::uint8_t> &payload)
         -> AddResult;
 

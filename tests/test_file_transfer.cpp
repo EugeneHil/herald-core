@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <limits>
 #include <string>
 #include <vector>
 
@@ -355,4 +356,24 @@ TEST(file_transfer, test_empty_file_single_manifest) {
     ASSERT_TRUE(assembled.has_value());
     EXPECT_TRUE(
         assembled->empty()); // NOLINT(bugprone-unchecked-optional-access)
+}
+
+TEST(file_transfer, test_inconsistent_manifest_rejects_chunks) {
+    const ThreeChunkFile file;
+    auto manifest = file.manifest;
+    manifest.chunkCount = 1;
+    herald::Reassembler reassembler(manifest);
+    EXPECT_EQ(reassembler.addChunk(0, file.data),
+              herald::AddResult::Unexpected);
+    EXPECT_EQ(reassembler.receivedBytes(), 0U);
+    EXPECT_FALSE(reassembler.takeIfCompleteAndValid().has_value());
+}
+
+TEST(file_transfer, test_nonempty_manifest_with_zero_chunks_never_completes) {
+    const auto manifest = herald::makeManifest(
+        "large.bin",
+        (std::uint64_t{1} << (std::numeric_limits<std::uint64_t>::digits - 1)),
+        kEmptySha256, 1);
+    herald::Reassembler reassembler(manifest);
+    EXPECT_FALSE(reassembler.takeIfCompleteAndValid().has_value());
 }

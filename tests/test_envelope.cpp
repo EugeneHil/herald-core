@@ -266,3 +266,20 @@ TEST(Envelope, test_rejects_out_of_range_ts) {
     EXPECT_TRUE(hasError(result, "ts: out of range"));
     EXPECT_FALSE(result.unsupportedVersion);
 }
+
+TEST(Envelope, test_rejects_number_overflow_without_throwing) {
+    const auto result = herald::parseEnvelope(
+        R"({"v":1,"type":"session.ping","id":"6f1c","ts":1,"body":{"n":1e1000}})");
+    EXPECT_FALSE(result.envelope.has_value());
+    EXPECT_FALSE(result.errors.empty());
+}
+
+TEST(Envelope, test_rejects_null_byte_after_valid_json) {
+    std::string json =
+        R"({"v":1,"type":"session.ping","id":"6f1c","ts":1,"body":{}})";
+    json.push_back('\0');
+    json += "unexpected";
+    const auto result = herald::parseEnvelope(json);
+    EXPECT_FALSE(result.envelope.has_value());
+    EXPECT_FALSE(result.errors.empty());
+}
