@@ -185,12 +185,12 @@ class GitBypassTests(unittest.TestCase):
 
     def test_cd_into_other_repo_uses_that_repos_branch(self):
         event = {"tool_name": "Bash", "tool_input": {"command": "cd ../herald-apple && git commit -m x"}, "cwd": "/r/herald-core"}
-        lookup = lambda d: "develop" if d == "/r/herald-apple" else "feature/x"
+        lookup = lambda d: "develop" if d == os.path.normpath("/r/herald-apple") else "feature/x"
         self.assertIsNotNone(decide(event, "feature/x", branch_lookup=lookup))
 
     def test_dash_C_uses_target_repos_branch(self):
         event = {"tool_name": "Bash", "tool_input": {"command": "git -C ../herald-apple commit -m x"}, "cwd": "/r/herald-core"}
-        lookup = lambda d: "develop" if d == "/r/herald-apple" else "feature/x"
+        lookup = lambda d: "develop" if d == os.path.normpath("/r/herald-apple") else "feature/x"
         self.assertIsNotNone(decide(event, "feature/x", branch_lookup=lookup))
 
     def test_checkout_protected_then_commit(self):

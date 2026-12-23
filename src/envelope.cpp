@@ -129,6 +129,10 @@ auto parseEnvelope(std::string_view json) -> ParseResult {
         result.errors.push_back({"", "invalid UTF-8"});
         return result;
     }
+    if (json.find('\0') != std::string_view::npos) {
+        result.errors.push_back({"", "invalid JSON: raw null byte"});
+        return result;
+    }
     if (maxNestingDepth(json) > kMaxNestingDepth) {
         const std::string message = "nesting deeper than " +
                                     std::to_string(kMaxNestingDepth) +
@@ -140,7 +144,7 @@ auto parseEnvelope(std::string_view json) -> ParseResult {
     nlohmann::json root;
     try {
         root = nlohmann::json::parse(json.begin(), json.end());
-    } catch (const nlohmann::json::parse_error &error) {
+    } catch (const nlohmann::json::exception &error) {
         result.errors.push_back(
             {"", std::string("invalid JSON: ") + error.what()});
         return result;
